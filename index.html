@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultra Premium Marketing Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #8b5cf6, #3b82f6);
+      border-radius: 999px;
+    }
+
+    /* Animated Background */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .orb1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(139, 92, 246, 0.35);
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb2 {
+      width: 500px;
+      height: 500px;
+      background: rgba(59, 130, 246, 0.35);
+      bottom: -100px;
+      right: -100px;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0px) scale(1);
+      }
+      to {
+        transform: translateY(50px) scale(1.1);
+      }
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #8b5cf6;
+      left: 0;
+      bottom: -5px;
+      transition: 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #8b5cf6;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 8%;
+      position: relative;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.9;
+      font-weight: 900;
+      background: linear-gradient(to right, white, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero-content p {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 850px;
+      margin-inline: auto;
+      line-height: 1.8;
+      animation: fadeUp 1.4s ease forwards;
+    }
+
+    .hero-buttons {
+      margin-top: 50px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 18px 40px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.4s ease;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      color: white;
+      box-shadow: 0 0 40px rgba(139,92,246,0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-5px);
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900;
+      margin-bottom: 80px;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Showcase */
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 120px;
+    }
+
+    .showcase-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 35px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .showcase-card.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 700px;
+      object-fit: cover;
+      transition: 1s ease;
+      opacity: 0.9;
+    }
+
+    .showcase-card:hover img {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    }
+
+    .showcase-text {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      max-width: 600px;
+    }
+
+    .showcase-text h2 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .showcase-text p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      padding: 50px 35px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      transition: 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(139,92,246,0.15), rgba(59,130,246,0.15));
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 50px rgba(139,92,246,0.2);
+    }
+
+    .icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 25px;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      margin-bottom: 30px;
+    }
+
+    .feature-card h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-card {
+      padding: 50px;
+      text-align: center;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      transition: 0.4s ease;
+    }
+
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+
+    .stat-card h2 {
+      font-size: 4rem;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card p {
+      margin-top: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .pricing-card {
+      padding: 60px 40px;
+      border-radius: 35px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      transition: 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 0 60px rgba(59,130,246,0.25);
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(139,92,246,0.15), rgba(59,130,246,0.15));
+    }
+
+    .pricing-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pricing-card h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 5rem;
+      font-weight: 900;
+      margin-bottom: 30px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+
+    .pricing-card li {
+      margin-bottom: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Footer */
+    footer {
+      padding: 120px 8%;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(18px);
+      text-align: center;
+    }
+
+    footer h2 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    footer p {
+      margin-top: 25px;
+      color: rgba(255,255,255,0.7);
+      max-width: 700px;
+      margin-inline: auto;
+      line-height: 1.8;
+    }
+
+    .newsletter {
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      padding: 18px 25px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      min-width: 320px;
+      outline: none;
+      backdrop-filter: blur(12px);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .showcase-card img {
+        height: 450px;
+      }
+
+      .showcase-text {
+        left: 30px;
+        bottom: 30px;
+      }
+
+      .showcase-text h2 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="logo">AETHER</div>
+
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#showcase">Showcase</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>FUTURE<br>MARKETING</h1>
+
+      <p>
+        Ultra-premium cinematic marketing website with futuristic animations,
+        smooth interactions, sliding visuals, glassmorphism UI, and immersive scrolling effects.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Launch Now</button>
+        <button class="btn btn-secondary">Watch Demo</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <h2 class="section-title">Immersive Showcase</h2>
+
+    <div class="showcase">
+      <div class="showcase-card fade-element">
+        <img src="https://picsum.photos/1600/900?random=1" alt="">
+        <div class="overlay"></div>
+
+        <div class="showcase-text">
+          <h2>Cinematic Visuals</h2>
+          <p>
+            Smooth image sliding with dynamic opacity transitions and futuristic interactions.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-card fade-element">
+        <img src="https://picsum.photos/1600/900?random=2" alt="">
+        <div class="overlay"></div>
+
+        <div class="showcase-text">
+          <h2>Luxury Branding</h2>
+          <p>
+            Premium layouts designed for billion-dollar startup aesthetics.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-card fade-element">
+        <img src="https://picsum.photos/1600/900?random=3" alt="">
+        <div class="overlay"></div>
+
+        <div class="showcase-text">
+          <h2>Interactive Motion</h2>
+          <p>
+            Dynamic scrolling animations and buttery smooth user experience.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="section-title">Powerful Features</h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon"></div>
+        <h3>Glassmorphism</h3>
+        <p>Modern futuristic cards with premium blur effects and smooth hover interactions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon"></div>
+        <h3>Parallax Motion</h3>
+        <p>Immersive cinematic scroll animations with premium layered movement.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon"></div>
+        <h3>AI Branding</h3>
+        <p>Luxury AI startup design with advanced visual storytelling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Stats</h2>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h2>500K+</h2>
+        <p>Users</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>99%</h2>
+        <p>Satisfaction</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>1M+</h2>
+        <p>Revenue</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Support</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="section-title">Pricing Plans</h2>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-content">
+          <h3>Starter</h3>
+          <div class="price">$49</div>
+
+          <ul>
+            <li>✔ Premium UI</li>
+            <li>✔ AI Features</li>
+            <li>✔ Analytics</li>
+            <li>✔ Cloud Hosting</li>
+          </ul>
+
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-content">
+          <h3>Professional</h3>
+          <div class="price">$99</div>
+
+          <ul>
+            <li>✔ Advanced Motion</li>
+            <li>✔ AI Automation</li>
+            <li>✔ Performance Tools</li>
+            <li>✔ 24/7 Support</li>
+          </ul>
+
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-content">
+          <h3>Enterprise</h3>
+          <div class="price">$199</div>
+
+          <ul>
+            <li>✔ Unlimited Access</li>
+            <li>✔ Luxury Branding</li>
+            <li>✔ Dedicated Team</li>
+            <li>✔ Premium Security</li>
+          </ul>
+
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>BUILD THE FUTURE</h2>
+
+    <p>
+      Premium cinematic marketing experiences powered by futuristic animations,
+      immersive storytelling, and world-class design.
+    </p>
+
+    <div class="newsletter">
+      <input type="email" placeholder="Enter your email">
+      <button class="btn btn-primary">Subscribe</button>
+    </div>
+  </footer>
+
+  <script>
+    const fadeElements = document.querySelectorAll('.fade-element');
+
+    function handleScroll() {
+      fadeElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        if (rect.top < windowHeight - 100) {
+          el.classList.add('active');
+        }
+
+        let opacity = 1 - Math.abs(rect.top / windowHeight) * 0.5;
+
+        opacity = Math.max(0.35, Math.min(1, opacity));
+
+        el.style.opacity = opacity;
+        el.style.transform = `translateY(${rect.top * 0.03}px) scale(${0.95 + opacity * 0.05})`;
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    // Mouse glow effect
+    const glow = document.createElement('div');
+
+    glow.style.position = 'fixed';
+    glow.style.width = '300px';
+    glow.style.height = '300px';
+    glow.style.borderRadius = '50%';
+    glow.style.pointerEvents = 'none';
+    glow.style.background = 'radial-gradient(circle, rgba(139,92,246,0.18), transparent 70%)';
+    glow.style.transform = 'translate(-50%, -50%)';
+    glow.style.zIndex = '9999';
+
+    document.body.appendChild(glow);
+
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  </script>
+
+</body>
+</html>
